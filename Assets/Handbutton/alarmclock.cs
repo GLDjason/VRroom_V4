@@ -6,9 +6,10 @@ using System.IO.Ports;
 public class AlarmClock : MonoBehaviour
 {
     [Header("Audio")]
-    public AudioSource heartbeatAudio;
+    public AudioSource radioAudio;
 
     [Header("Automatic Audio Detection")]
+    //Ardiono Script
     [Range(0.01f, 0.5f)]
     public float sensitivity = 0.25f;
 
@@ -67,23 +68,16 @@ public class AlarmClock : MonoBehaviour
     {
         Debug.Log("ALARM START SCRIPT");
 
-        if (heartbeatAudio == null)
+        if (radioAudio == null)
         {
             Debug.LogError("ERROR: AudioSource is NULL!");
             return;
         }
 
-        Debug.Log("AudioSource enabled: " + heartbeatAudio.enabled);
-        Debug.Log("GameObject active: " + heartbeatAudio.gameObject.activeInHierarchy);
-        Debug.Log("AudioClip: " + heartbeatAudio.clip);
-        Debug.Log("Volume: " + heartbeatAudio.volume);
-
-        heartbeatAudio.loop = true;
-
-        heartbeatAudio.Stop();
-        heartbeatAudio.Play();
-
-        Debug.Log("Audio playing immediately: " + heartbeatAudio.isPlaying);
+        Debug.Log("AudioSource enabled: " + radioAudio.enabled);
+        Debug.Log("GameObject active: " + radioAudio.gameObject.activeInHierarchy);
+        Debug.Log("AudioClip: " + radioAudio.clip);
+        Debug.Log("Volume: " + radioAudio.volume);
 
         serial = new SerialPort(portName, baudRate);
 
@@ -102,8 +96,8 @@ public class AlarmClock : MonoBehaviour
 
     void Update()
     {
-        if (isRinging && heartbeatAudio != null &&
-            heartbeatAudio.isPlaying)
+        if (isRinging && radioAudio != null &&
+            radioAudio.isPlaying)
         {
             AnalyseAudio();
         }
@@ -121,9 +115,9 @@ public class AlarmClock : MonoBehaviour
 
         isRinging = false;
 
-        if (heartbeatAudio != null)
+        if (radioAudio != null)
         {
-            heartbeatAudio.Stop();
+            radioAudio.Stop();
         }
 
         SetLed(false);
@@ -144,10 +138,10 @@ public class AlarmClock : MonoBehaviour
         lastPulseTime = -10f;
         isArmed = true;
     }
-
+    
     void AnalyseAudio()
     {
-        heartbeatAudio.GetOutputData(audioSamples, 0);
+        radioAudio.GetOutputData(audioSamples, 0);
 
         float sum = 0f;
 
