@@ -60,7 +60,7 @@ public class DelayedLoopingSound : MonoBehaviour
     private IEnumerator PlayLayerAfterDelay()
     {
         yield return new WaitForSeconds(layerDelay);
-        theVoiceSource.PlayOneShot(afterPressClip);
+        theVoiceSource.clip = afterPressClip;
         theVoiceSource.Play();
         layerRoutine = null;
     }
