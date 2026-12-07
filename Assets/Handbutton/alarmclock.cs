@@ -37,7 +37,7 @@ public class AlarmClock : MonoBehaviour
     public float ledDuration = 0.12f;
 
     [Header("Arduino")]
-    public string portName = "COM10";
+    public string portName = "com3";
     public int baudRate = 9600;
 
     private SerialPort serial;

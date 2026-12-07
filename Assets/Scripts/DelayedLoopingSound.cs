@@ -11,6 +11,7 @@ public class DelayedLoopingSound : MonoBehaviour
     [Header("Sounds")]
     [Tooltip("The sound that starts shortly after the main one and loops alongside it.")]
     [SerializeField] private AudioClip afterPressClip;
+    [SerializeField] private AudioClip aftersSecondPressClip;
 
     [Header("Timing")]
     [Tooltip("Seconds to wait after the game starts before the main loop begins.")]
@@ -48,19 +49,22 @@ public class DelayedLoopingSound : MonoBehaviour
     private void StartLoops()
     {
         radioSource.Play();
-
-        
-        if (afterPressClip != null)
-        {
-            if (layerRoutine != null) StopCoroutine(layerRoutine);
-            layerRoutine = StartCoroutine(PlayLayerAfterDelay());
-        }
+        StartLayer(afterPressClip);
     }
 
-    private IEnumerator PlayLayerAfterDelay()
+    // Starts the given clip on theVoiceSource after layerDelay.
+    private void StartLayer(AudioClip clip)
+    {
+        if (clip == null) return;
+
+        if (layerRoutine != null) StopCoroutine(layerRoutine);
+        layerRoutine = StartCoroutine(PlayLayerAfterDelay(clip));
+    }
+
+    private IEnumerator PlayLayerAfterDelay(AudioClip clip)
     {
         yield return new WaitForSeconds(layerDelay);
-        theVoiceSource.clip = afterPressClip;
+        theVoiceSource.clip = clip;
         theVoiceSource.Play();
         layerRoutine = null;
     }
@@ -101,6 +105,7 @@ public class DelayedLoopingSound : MonoBehaviour
     {
         yield return new WaitForSeconds(nextSoundDelay);
         radioSource.Play();
+        StartLayer(aftersSecondPressClip);
         secondRun = true;
         nextRoutine = null;
     }

@@ -26405,6 +26405,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DelayedLoopingSound
   afterPressClip: {fileID: 8300000, guid: 59853fa3acde8cb45a3ae0de28736d49, type: 3}
+  aftersSecondPressClip: {fileID: 8300000, guid: f79e7013802272e44957d1a5189d67c1, type: 3}
   startDelay: 17
   layerDelay: 1
   nextSoundDelay: 2
