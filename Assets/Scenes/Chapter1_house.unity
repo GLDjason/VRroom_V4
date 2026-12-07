@@ -37635,7 +37635,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df8be41f74c820449859e62fcc3b3a10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlarmClock
-  radioAudio: {fileID: 919132148281580901}
+  radioAudio: {fileID: 0}
   sensitivity: 0.25
   releaseRatio: 0.45
   minimumTriggerLevel: 0.05
